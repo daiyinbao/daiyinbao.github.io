@@ -22,6 +22,15 @@
       {{ block "sidebar-right" . }}{{ end }}
     </div>
   </main>
+  {{- if and .IsPage (eq .Section "blog") }}
+  <div class="reading-progress" id="reading-progress" aria-hidden="true">
+    <svg width="56" height="32" viewBox="0 0 56 32">
+      <path class="track" d="M5 28 A23 23 0 0 1 51 28"/>
+      <path class="prog" d="M5 28 A23 23 0 0 1 51 28"/>
+    </svg>
+    <span>0%</span>
+  </div>
+  {{- end }}
   <button class="back-to-top" id="back-to-top" type="button" title="回到顶部" aria-label="回到顶部">
     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
          fill="none" stroke="currentColor" stroke-width="2.5"
