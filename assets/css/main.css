@@ -265,6 +265,29 @@ input:checked + .slider .icon-moon { opacity: 1; }
   cursor: pointer;
 }
 .tree-expand-btn:hover { color: var(--link-color); border-color: var(--link-color); }
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.back-to-top.show { opacity: 1; pointer-events: auto; }
+.back-to-top:hover { color: var(--link-color); border-color: var(--link-color); }
 
 .content-center {
   flex: 1;
