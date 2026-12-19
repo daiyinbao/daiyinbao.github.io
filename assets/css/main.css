@@ -267,7 +267,7 @@ input:checked + .slider .icon-moon { opacity: 1; }
 .tree-expand-btn:hover { color: var(--link-color); border-color: var(--link-color); }
 .back-to-top {
   position: fixed;
-  right: 24px;
+  right: calc(var(--sidebar-width) + 14px);
   bottom: 24px;
   z-index: 300;
   display: flex;
@@ -288,6 +288,9 @@ input:checked + .slider .icon-moon { opacity: 1; }
 }
 .back-to-top.show { opacity: 1; pointer-events: auto; }
 .back-to-top:hover { color: var(--link-color); border-color: var(--link-color); }
+@media (max-width: 1024px) {
+  .back-to-top { right: 24px; }
+}
 
 .content-center {
   flex: 1;
