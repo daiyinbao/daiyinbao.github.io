@@ -21,16 +21,12 @@
 <link rel="apple-touch-icon" href="{{ $favURL }}">
 {{- end }}
 
-{{/* 在渲染前应用主题，避免闪白 */}}
+{{/* 在渲染前应用主题，避免闪白：默认暗色，用户手动切换后记住选择 */}}
 <script>
   (function () {
     var saved = localStorage.getItem("theme");
     var root = document.documentElement;
-    if (saved) {
-      root.setAttribute("data-theme", saved);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      root.setAttribute("data-theme", "dark");
-    }
+    root.setAttribute("data-theme", saved || "dark");
     if (localStorage.getItem("sidebar") === "collapsed") {
       root.classList.add("sidebar-collapsed");
     }
