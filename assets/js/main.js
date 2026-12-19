@@ -15,6 +15,7 @@
     initBackToTop();
     initReadingProgress();
     initHomeQuotes();
+    initSiteDays();
     highlightActiveArticle();
     initHoverPreview();
     initCodeCopy();
@@ -202,6 +203,15 @@
         el.classList.remove("fading");
       }, 900);
     }, 5000);
+  }
+
+  /* ── 页脚运行天数 ───────────────────────────────────────── */
+  function initSiteDays() {
+    var el = document.getElementById("site-days");
+    if (!el) return;
+    var start = new Date("2025-03-15T00:00:00+08:00");
+    var days = Math.floor((Date.now() - start.getTime()) / 86400000) + 1;
+    el.textContent = days;
   }
 
   /* ── 高亮当前文章并展开其所在栏目 ───────────────────────── */
