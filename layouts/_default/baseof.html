@@ -17,7 +17,7 @@
       </button>
       <div class="content-center">
         {{ block "main" . }}{{ end }}
-        <p class="site-footer">{{ site.Params.footer }}</p>
+        <p class="site-footer">© {{ now.Year }} xiaoyaoxian · 已运行 <b id="site-days">…</b> 天 · 共 <b>{{ len (where site.RegularPages "Section" "blog") }}</b> 篇文章<br>{{ site.Params.footer }}</p>
       </div>
       {{ block "sidebar-right" . }}{{ end }}
     </div>
