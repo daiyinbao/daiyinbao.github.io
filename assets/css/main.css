@@ -291,6 +291,29 @@ input:checked + .slider .icon-moon { opacity: 1; }
 @media (max-width: 1024px) {
   .back-to-top { right: 24px; }
 }
+.reading-progress {
+  position: fixed;
+  top: calc(var(--header-height) + 14px);
+  right: calc(var(--sidebar-width) + 8px);
+  z-index: 300;
+  width: 56px;
+  height: 38px;
+  pointer-events: none;
+}
+.reading-progress svg { overflow: visible; }
+.reading-progress .track { fill: none; stroke: var(--border-color); stroke-width: 4; stroke-linecap: round; }
+.reading-progress .prog { fill: none; stroke: var(--link-color); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 76; stroke-dashoffset: 76; }
+.reading-progress span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--muted-color);
+}
+@media (max-width: 1024px) {
+  .reading-progress { right: 16px; }
+}
 
 .content-center {
   flex: 1;
