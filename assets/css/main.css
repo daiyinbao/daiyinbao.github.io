@@ -248,6 +248,23 @@ input:checked + .slider .icon-moon { opacity: 1; }
   transition: width .28s ease, padding .28s ease, border-color .28s ease;
 }
 .sidebar-left h3 { margin: 0 0 10px; font-size: .95em; letter-spacing: .05em; }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; }
+.sidebar-head h3 { margin: 0; }
+.tree-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+  cursor: pointer;
+}
+.tree-expand-btn:hover { color: var(--link-color); border-color: var(--link-color); }
 
 .content-center {
   flex: 1;
