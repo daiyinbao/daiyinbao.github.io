@@ -5,7 +5,12 @@
     </span>
     <span class="search-text">{{ site.Params.searchPlaceholder }}</span>
   </div>
-  <h3>{{ site.Params.sidebarTitle }}</h3>
+  <div class="sidebar-head">
+    <h3>{{ site.Params.sidebarTitle }}</h3>
+    <button class="tree-expand-btn" id="tree-expand-toggle" type="button" title="展开全部" aria-label="展开全部">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L7 8h10L12 3zM12 21l5-5H7l5 5z" fill="currentColor"/></svg>
+    </button>
+  </div>
   {{- with site.GetPage "/blog" }}
     {{- partial "tree.html" (dict "section" . "current" $ "showDate" false "collapsed" true) }}
   {{- end }}
