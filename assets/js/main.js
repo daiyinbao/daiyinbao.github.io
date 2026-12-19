@@ -96,6 +96,24 @@
 
   /* ── 文档树折叠 ─────────────────────────────────────────── */
   function initTreeToggle() {
+    var expandBtn = document.getElementById("tree-expand-toggle");
+    if (expandBtn) {
+      expandBtn.addEventListener("click", function () {
+        var blocks = document.querySelectorAll("#sidebar-left .tree-children");
+        var expand = false;
+        blocks.forEach(function (b) { if (b.classList.contains("hidden")) expand = true; });
+        blocks.forEach(function (b) {
+          b.classList.toggle("hidden", !expand);
+          b.style.display = expand ? "block" : "none";
+        });
+        document.querySelectorAll("#sidebar-left .tree-toggle").forEach(function (icon) {
+          icon.classList.toggle("expanded", expand);
+          icon.classList.toggle("collapsed", !expand);
+        });
+        expandBtn.title = expand ? "收起全部" : "展开全部";
+        expandBtn.setAttribute("aria-label", expandBtn.title);
+      });
+    }
     document.addEventListener("click", function (event) {
       var trigger = event.target.closest(".tree-toggle");
       var link = event.target.closest(".section-link");
