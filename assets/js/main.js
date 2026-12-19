@@ -12,6 +12,7 @@
     initSidebarToggle();
     initMobileNav();
     initTreeToggle();
+    initBackToTop();
     highlightActiveArticle();
     initHoverPreview();
     initCodeCopy();
@@ -146,6 +147,20 @@
         icon.classList.remove("expanded");
         icon.classList.add("collapsed");
       }
+    });
+  }
+
+  /* ── 回到顶部 ───────────────────────────────────────────── */
+  function initBackToTop() {
+    var btn = document.getElementById("back-to-top");
+    if (!btn) return;
+    function sync() {
+      btn.classList.toggle("show", window.scrollY > window.innerHeight * 0.8);
+    }
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
