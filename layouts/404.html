@@ -1,7 +1,10 @@
 {{ define "main" }}
-<div class="not-found">
-  <div class="not-found-code">404</div>
-  <p class="not-found-text">这个页面走丢了</p>
-  <p><a class="not-found-link" href="{{ site.Home.RelPermalink }}">← 返回首页</a></p>
+<div class="notfound-tree">
+  blog/<br>
+  &nbsp;&nbsp;├─ 后端框架/<br>
+  &nbsp;&nbsp;├─ 算法/<br>
+  &nbsp;&nbsp;└─ <span class="err">你要找的文件 ✗ 不存在</span><br>
+  <span class="dim">404 · 路径可能写错了，或文章已移动</span>
 </div>
+<a class="notfound-back" href="{{ "/" | relURL }}">← 回首页</a>
 {{ end }}
