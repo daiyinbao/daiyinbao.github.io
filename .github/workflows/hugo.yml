@@ -1,17 +1,22 @@
-# 说明：这个站点目前部署在自建服务器上（见 deploy/deploy.sh），
-# 所以默认不在 GitHub 上自动构建。
-#
-# 如果以后想改用 GitHub Pages 托管，把下面 `on:` 里的注释恢复即可
-# （同时记得把 hugo.toml 的 baseURL 改成 Pages 地址）。
-name: Build Hugo site (check only)
+# 推送到 main 时自动构建并部署到 GitHub Pages（daiyinbao.github.io，
+# 自定义域名 www.337546.xyz 见 static/CNAME）。
+# 自建服务器部署仍走 deploy/deploy.sh，两边互不影响：
+# 这里构建时用 --baseURL 覆盖 hugo.toml 里的占位地址。
+name: Deploy Hugo site to Pages
 
 on:
-  # push:
-  #   branches: ["main"]
+  push:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -27,14 +32,31 @@ jobs:
         run: |
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
-
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify
+        run: hugo --gc --minify --baseURL "https://www.337546.xyz/"
+      - name: Pack article zips
+        run: python3 scripts/make-zips.py public
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
