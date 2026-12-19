@@ -1,7 +1,8 @@
 {{ define "main" }}
 <h1 class="home-title">{{ site.Title }}</h1>
+<div class="home-rule"></div>
 {{- with site.Params.description }}
-<p class="home-desc">{{ . }}</p>
+<p class="home-desc" id="home-desc">{{ . }}</p>
 {{- end }}
 <div class="homepage-tree tree">
   {{- with site.GetPage "/blog" }}
