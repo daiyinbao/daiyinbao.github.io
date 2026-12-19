@@ -13,6 +13,7 @@
     initMobileNav();
     initTreeToggle();
     initBackToTop();
+    initReadingProgress();
     highlightActiveArticle();
     initHoverPreview();
     initCodeCopy();
@@ -162,6 +163,23 @@
     btn.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+  }
+
+  /* ── 阅读进度半圆弧 ─────────────────────────────────────── */
+  function initReadingProgress() {
+    var box = document.getElementById("reading-progress");
+    if (!box) return;
+    var prog = box.querySelector(".prog");
+    var label = box.querySelector("span");
+    function sync() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      prog.style.strokeDashoffset = 76 * (1 - p);
+      label.textContent = Math.round(p * 100) + "%";
+    }
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
   }
 
   /* ── 高亮当前文章并展开其所在栏目 ───────────────────────── */
