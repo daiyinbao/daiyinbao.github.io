@@ -14,6 +14,7 @@
     initTreeToggle();
     initBackToTop();
     initReadingProgress();
+    initHomeQuotes();
     highlightActiveArticle();
     initHoverPreview();
     initCodeCopy();
@@ -180,6 +181,27 @@
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
     sync();
+  }
+
+  /* ── 首页引文轮换 ───────────────────────────────────────── */
+  function initHomeQuotes() {
+    var el = document.getElementById("home-desc");
+    if (!el) return;
+    var quotes = [
+      "回首向来萧瑟处，归去，也无风雨也无晴！",
+      "竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。",
+      "人生如逆旅，我亦是行人。",
+      "且将新火试新茶，诗酒趁年华。"
+    ];
+    var i = 0;
+    setInterval(function () {
+      el.classList.add("fading");
+      setTimeout(function () {
+        i = (i + 1) % quotes.length;
+        el.textContent = quotes[i];
+        el.classList.remove("fading");
+      }, 900);
+    }, 5000);
   }
 
   /* ── 高亮当前文章并展开其所在栏目 ───────────────────────── */
