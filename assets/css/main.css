@@ -446,6 +446,12 @@ li.tree-active > .tree-item-wrapper > .tree-indent::after {
 .home-rule { width: 44px; height: 2px; margin: 14px 0 18px; border-radius: 1px; background: var(--link-color); animation: home-rule-grow 1.1s ease both; }
 .home-desc { transition: opacity .9s ease, transform .9s ease; }
 .home-desc.fading { opacity: 0; transform: translateY(6px); }
+.site-footer b { color: var(--link-color); font-weight: 600; }
+.notfound-tree { font-family: var(--font-mono); font-size: 15px; line-height: 2.1; color: var(--muted-color); }
+.notfound-tree .err { color: #d97b7b; }
+.notfound-tree .dim { opacity: .65; }
+.notfound-back { display: inline-block; margin-top: 18px; padding: 6px 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-color); color: var(--text-color); text-decoration: none; }
+.notfound-back:hover { color: var(--link-color); border-color: var(--link-color); }
 @keyframes home-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes home-rule-grow { from { width: 0; opacity: 0; } to { width: 44px; opacity: 1; } }
 .homepage-tree { margin-top: 10px; }
